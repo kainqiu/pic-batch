@@ -1,6 +1,6 @@
-<img src="pic_batch/icon/icon.png" width="128" alt="pic_batch 图标">
+<img src="pic-batch/icon/icon.png" width="128" alt="pic-batch 图标">
 
-# pic_batch
+# pic-batch
 
 在自己电脑上批量处理照片的小工具，支持 Mac 和 Windows。可以批量旋转、翻转、缩放和转换格式，也可以单张裁切、改大小和调色，导出为 HEIC、JPG 或 PNG。
 
@@ -14,8 +14,8 @@
 - 下载代码：
 
   ```
-  git clone https://github.com/kainqiu/pic_batch.git
-  cd pic_batch
+  git clone https://github.com/kainqiu/pic-batch.git
+  cd pic-batch
   ```
 
   也可以在 GitHub 页面点 Code，再点 Download ZIP，然后解压。
@@ -40,22 +40,22 @@ bash run_mac.command
 
 打包后的程序不需要另外安装 Python。Mac 版只能在 Mac 上打包，Windows 版只能在 Windows 上打包。打包前要先按上面的步骤运行过一次。
 
-### Mac：得到 `pic_batch.app`
+### Mac：得到 `pic-batch.app`
 
 ```
 bash build_mac.command
 ```
 
-完成后，把 `dist/pic_batch.app` 拖进“应用程序”文件夹，双击就能打开。
+完成后，把 `dist/pic-batch.app` 拖进“应用程序”文件夹，双击就能打开。
 
 - 打包出来的 app 只适合和打包电脑芯片相同的 Mac（Apple 芯片或 Intel）。
 - app 没有开发者签名。拿到别的 Mac 上第一次打开会被拦住，需要到“系统设置”的“隐私与安全性”里点“仍要打开”。
 
-### Windows：得到 `pic_batch.exe`
+### Windows：得到 `pic-batch.exe`
 
-双击 `build_windows.bat`。完成后，双击 `dist\pic_batch\pic_batch.exe` 打开。
+双击 `build_windows.bat`。完成后，双击 `dist\pic-batch\pic-batch.exe` 打开。
 
-要在别的电脑上用，请复制整个 `dist\pic_batch` 文件夹，只复制 exe 是打不开的。
+要在别的电脑上用，请复制整个 `dist\pic-batch` 文件夹，只复制 exe 是打不开的。
 
 ## 怎么用
 
@@ -73,7 +73,7 @@ bash build_mac.command
 
 ## 开发
 
-代码在 `pic_batch/`：`core.py` 处理图片，`window.py` 是主窗口，`preview.py` 是预览和裁切框，`widgets.py` 是小控件和样式。作者和版本号写在 `__init__.py`，图标在 `icon/`，打包设置在 `pic_batch.spec`。
+代码在 `pic-batch/`：`core.py` 处理图片，`window.py` 是主窗口，`preview.py` 是预览和裁切框，`widgets.py` 是小控件和样式。作者和版本号写在 `about.py`，图标在 `icon/`，打包设置在 `pic-batch.spec`。
 
 运行测试（Mac）：
 

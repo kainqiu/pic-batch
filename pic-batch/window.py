@@ -21,9 +21,10 @@ from PySide6.QtWidgets import (
     QRadioButton, QScrollArea, QVBoxLayout, QWidget,
 )
 
-from . import AUTHOR, __version__, core
-from .preview import PreviewWidget
-from .widgets import (
+import core
+from about import AUTHOR, __version__
+from preview import PreviewWidget
+from widgets import (
     THUMB, TILE, BottomBar, Combo, PhotoDelegate, PixmapRole, Section, Slider, lock_icon, make_style,
 )
 
@@ -124,12 +125,12 @@ def to_float(text: str) -> float | None:
 class MainWindow(QMainWindow):
     def __init__(self, settings: QSettings | None = None):
         super().__init__()
-        self.setWindowTitle("pic_batch")
+        self.setWindowTitle("pic-batch")
         self.resize(1460, 900)
         self.style_files = QTemporaryDir()
         self.setStyleSheet(make_style(self.style_files))
         self.setAcceptDrops(True)
-        self.settings = settings or QSettings("pic_batch", "pic_batch")
+        self.settings = settings or QSettings("pic-batch", "pic-batch")
 
         self.photos: dict[Path, Photo] = {}
         self.items: dict[Path, QListWidgetItem] = {}
@@ -171,7 +172,7 @@ class MainWindow(QMainWindow):
         row.addWidget(self._build_center(), 1)
         row.addWidget(self._build_settings())
         outer.addLayout(row, 1)
-        outer.addWidget(self._note(f"pic_batch {__version__} · {AUTHOR}"))
+        outer.addWidget(self._note(f"pic-batch {__version__} · {AUTHOR}"))
         self.setCentralWidget(page)
         self._load_settings()
         self._refresh()
