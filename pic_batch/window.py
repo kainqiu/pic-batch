@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (
     QRadioButton, QScrollArea, QVBoxLayout, QWidget,
 )
 
-from . import core
+from . import AUTHOR, __version__, core
 from .preview import PreviewWidget
 from .widgets import (
     THUMB, TILE, BottomBar, Combo, PhotoDelegate, PixmapRole, Section, Slider, lock_icon, make_style,
@@ -162,12 +162,16 @@ class MainWindow(QMainWindow):
 
         page = QWidget()
         page.setObjectName("page")
-        row = QHBoxLayout(page)
-        row.setContentsMargins(12, 12, 12, 12)
+        outer = QVBoxLayout(page)
+        outer.setContentsMargins(12, 12, 12, 8)
+        outer.setSpacing(6)
+        row = QHBoxLayout()
         row.setSpacing(12)
         row.addWidget(self._build_list())
         row.addWidget(self._build_center(), 1)
         row.addWidget(self._build_settings())
+        outer.addLayout(row, 1)
+        outer.addWidget(self._note(f"pic_batch {__version__} · {AUTHOR}"))
         self.setCentralWidget(page)
         self._load_settings()
         self._refresh()

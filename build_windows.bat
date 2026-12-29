@@ -8,7 +8,7 @@ if not exist .venv\ready (
 )
 .venv\Scripts\python -m pip install pyinstaller==6.22.3
 if errorlevel 1 goto end
-.venv\Scripts\python -m PyInstaller --noconfirm --clean --windowed --name pic_batch main.py
+.venv\Scripts\python -m PyInstaller --noconfirm --clean pic_batch.spec
 if errorlevel 1 goto end
 echo Done. Copy the whole folder dist\pic_batch to use it on other computers.
 :end

@@ -1,8 +1,12 @@
+<img src="pic_batch/icon/icon.png" width="128" alt="pic_batch 图标">
+
 # pic_batch
 
 在自己电脑上批量处理照片的小工具，支持 Mac 和 Windows。可以批量旋转、翻转、缩放和转换格式，也可以单张裁切、改大小和调色，导出为 HEIC、JPG 或 PNG。
 
 照片不会上传，也不会改动原图。
+
+作者：EveryThing Studio by Kain
 
 ## 准备
 
@@ -69,7 +73,7 @@ bash build_mac.command
 
 ## 开发
 
-代码在 `pic_batch/`：`core.py` 处理图片，`window.py` 是主窗口，`preview.py` 是预览和裁切框，`widgets.py` 是小控件和样式。
+代码在 `pic_batch/`：`core.py` 处理图片，`window.py` 是主窗口，`preview.py` 是预览和裁切框，`widgets.py` 是小控件和样式。作者和版本号写在 `__init__.py`，图标在 `icon/`，打包设置在 `pic_batch.spec`。
 
 运行测试（Mac）：
 
