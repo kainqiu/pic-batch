@@ -8,7 +8,7 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QLabel
 
 from main import ICONS
-from pic_batch.window import MainWindow, disk_size
+from window import MainWindow, disk_size
 from test_core import make_heic
 
 

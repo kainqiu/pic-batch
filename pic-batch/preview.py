@@ -5,7 +5,7 @@ from PySide6.QtCore import QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QImage, QPainter, QPen
 from PySide6.QtWidgets import QWidget
 
-from .core import FULL, Rect
+from core import FULL, Rect
 
 GRAB = 12  # how close, in screen pixels, counts as touching an edge
 MIN_SIDE = 16  # smallest crop frame on screen

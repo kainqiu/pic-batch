@@ -1,8 +1,10 @@
 # PyInstaller settings, used by build_mac.command and build_windows.bat.
+import os
 import sys
 
-sys.path.insert(0, SPECPATH)
-from pic_batch import AUTHOR, __version__
+CODE = os.path.join(SPECPATH, "pic-batch")
+sys.path.insert(0, CODE)
+from about import AUTHOR, __version__
 
 windows = sys.platform == "win32"
 mac = sys.platform == "darwin"
@@ -17,25 +19,25 @@ if windows:  # shown under Properties > Details of the exe
         kids=[
             StringFileInfo([StringTable("080404B0", [
                 StringStruct("CompanyName", AUTHOR),
-                StringStruct("FileDescription", "pic_batch"),
+                StringStruct("FileDescription", "pic-batch"),
                 StringStruct("FileVersion", __version__),
-                StringStruct("InternalName", "pic_batch"),
+                StringStruct("InternalName", "pic-batch"),
                 StringStruct("LegalCopyright", AUTHOR),
-                StringStruct("OriginalFilename", "pic_batch.exe"),
-                StringStruct("ProductName", "pic_batch"),
+                StringStruct("OriginalFilename", "pic-batch.exe"),
+                StringStruct("ProductName", "pic-batch"),
                 StringStruct("ProductVersion", __version__),
             ])]),
             VarFileInfo([VarStruct("Translation", [0x0804, 1200])]),
         ])
 
-a = Analysis(["main.py"], datas=[("pic_batch/icon/icon.*", "pic_batch/icon")])
+a = Analysis(["main.py"], pathex=[CODE], datas=[("pic-batch/icon/icon.*", "pic-batch/icon")])
 exe = EXE(
-    PYZ(a.pure), a.scripts, exclude_binaries=True, name="pic_batch", console=False, version=version,
-    icon="pic_batch/icon/icon.ico" if windows else "pic_batch/icon/icon.icns" if mac else None)
-files = COLLECT(exe, a.binaries, a.datas, name="pic_batch")
+    PYZ(a.pure), a.scripts, exclude_binaries=True, name="pic-batch", console=False, version=version,
+    icon="pic-batch/icon/icon.ico" if windows else "pic-batch/icon/icon.icns" if mac else None)
+files = COLLECT(exe, a.binaries, a.datas, name="pic-batch")
 if mac:
     app = BUNDLE(
-        files, name="pic_batch.app", icon="pic_batch/icon/icon.icns", version=__version__,
+        files, name="pic-batch.app", icon="pic-batch/icon/icon.icns", version=__version__,
         info_plist={
             "CFBundleVersion": __version__,
             "NSHumanReadableCopyright": AUTHOR,

@@ -4,8 +4,8 @@ import threading
 import pytest
 from PIL import Image
 
-from pic_batch import core
-from pic_batch.core import Color, Edit, ExportOptions, Resize
+import core
+from core import Color, Edit, ExportOptions, Resize
 
 
 def corners(image):

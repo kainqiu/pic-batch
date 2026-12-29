@@ -5,19 +5,22 @@ from PySide6.QtCore import QLibraryInfo, Qt, QTranslator
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
-from pic_batch import __version__
-from pic_batch.window import MainWindow
+# The code folder has a hyphen in its name, so it can't be imported as a package.
+CODE = Path(__file__).resolve().parent / "pic-batch"
+sys.path.insert(0, str(CODE))
 
+from about import __version__  # noqa: E402
+from window import MainWindow  # noqa: E402
 
-ICONS = Path(__file__).resolve().parent / "pic_batch" / "icon"
+ICONS = CODE / "icon"
 
 
 def main() -> int:
     if sys.platform == "win32":  # otherwise the taskbar shows Python's icon
         import ctypes
-        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("pic_batch")
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("pic-batch")
     app = QApplication(sys.argv)
-    app.setApplicationName("pic_batch")
+    app.setApplicationName("pic-batch")
     app.setApplicationVersion(__version__)
     app.setWindowIcon(QIcon(str(ICONS / ("icon.ico" if sys.platform == "win32" else "icon.png"))))
     # One look on Windows and Mac; the colours are made for a light window.
