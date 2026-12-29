@@ -14,8 +14,8 @@
 - 下载代码：
 
   ```
-  git clone https://github.com/kainqiu/pic_batch.git
-  cd pic_batch
+  git clone https://github.com/kainqiu/pic-batch.git
+  cd pic-batch
   ```
 
   也可以在 GitHub 页面点 Code，再点 Download ZIP，然后解压。
