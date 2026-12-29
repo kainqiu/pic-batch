@@ -3,9 +3,11 @@ import time
 import pytest
 from PIL import Image
 from PySide6.QtCore import QPoint, QSettings, QStandardPaths, Qt
+from PySide6.QtGui import QIcon
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QLabel
 
+from main import ICONS
 from pic_batch.window import MainWindow, disk_size
 from test_core import make_heic
 
@@ -240,3 +242,12 @@ def test_disk_size_matches_the_file(window):
     assert window.disk_label.text() == disk_size(photo.path.stat().st_size)
     assert disk_size(2_100_000, 1000) == "2.1 MB" and disk_size(2_100_000, 1024) == "2.0 MB"
     assert disk_size(156_055, 1000) == "156 KB" and disk_size(0) == "1 KB"
+
+
+def test_author_is_shown(window):
+    assert any("EveryThing Studio by Kain" in label.text() for label in window.findChildren(QLabel))
+
+
+def test_icons_load(app):
+    for name in ("icon.png", "icon.ico"):
+        assert not QIcon(str(ICONS / name)).pixmap(32, 32).isNull()

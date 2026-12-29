@@ -6,7 +6,7 @@ if [ ! -f .venv/ready ]; then
   exit 1
 fi
 .venv/bin/python -m pip install pyinstaller==6.22.3 &&
-  .venv/bin/python -m PyInstaller --noconfirm --clean --windowed --name pic_batch main.py || {
+  .venv/bin/python -m PyInstaller --noconfirm --clean pic_batch.spec || {
     echo "打包失败。"
     exit 1
   }
